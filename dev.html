@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Something I Need to Say...</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #0d0d0d;
+        color: #fff;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+    #box {
+        background: #1a1a1a;
+        padding: 30px;
+        border-radius: 15px;
+        width: 400px;
+        text-align: center;
+        box-shadow: 0 0 20px rgba(255,255,255,0.1);
+    }
+    input {
+        padding: 10px;
+        width: 80%;
+        border-radius: 8px;
+        border: none;
+        margin-bottom: 15px;
+    }
+    button {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 8px;
+        background: #ff4d4d;
+        color: white;
+        cursor: pointer;
+        font-size: 16px;
+    }
+    button:hover {
+        background: #ff1a1a;
+    }
+    .fade {
+        animation: fadeIn 1s;
+    }
+    @keyframes fadeIn {
+        from {opacity: 0;}
+        to {opacity: 1;}
+    }
+</style>
+</head>
+<body>
+
+<div id="box">
+    <div id="start">
+        <h2>Enter Name</h2>
+        <input type="text" id="nameInput" placeholder="Friend's name...">
+        <br>
+        <button onclick="startPrank()">Start</button>
+    </div>
+
+    <div id="prank" style="display:none;">
+        <h2 id="text"></h2>
+        <button onclick="next()">Next</button>
+    </div>
+</div>
+
+<script>
+let step = 0;
+let name = "";
+
+function startPrank(){
+    name = document.getElementById("nameInput").value || "You";
+    document.getElementById("start").style.display = "none";
+    document.getElementById("prank").style.display = "block";
+    document.getElementById("text").innerHTML = name + "... I need to tell you something 😶";
+}
+
+const messages = [
+"Please don’t judge me… I’ve been hiding this from you.",
+"It’s actually about you...",
+"You might find this weird… but I didn’t know how to say it.",
+"I started noticing you differently since a long time.",
+"But the problem is… it wasn’t simple.",
+"I was confused… and I made things complicated.",
+"And someone else knows about this too...",
+"But they didn’t react the way I expected.",
+"And now everything feels messed up...",
+"I think I might lose you because of this.",
+"I didn’t want to hurt you at all...",
+"Okay… one last truth...",
+"😶",
+"😂 APRIL FOOL " + name + " 😂",
+"I just wanted to see your reaction 😏🔥"
+];
+
+function next(){
+    step++;
+    if(step < messages.length){
+        let text = document.getElementById("text");
+        text.classList.remove("fade");
+        void text.offsetWidth;
+        text.innerHTML = messages[step];
+        text.classList.add("fade");
+    } else {
+        document.querySelector("button").style.display = "none";
+    }
+}
+</script>
+
+</body>
+</html>
